@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Idea Sandbox</title>
+    <meta
+      name="description"
+      content="Where I turn my ideas into MVPs in just hours—explore rapid experiments and shipped sparks in the Idea Sandbox."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        font-family: "Inter", "Segoe UI", sans-serif;
+        color-scheme: light;
+        --bg: #ffffff;
+        --text-primary: #1a1a1a;
+        --text-secondary: #6e6e6e;
+        --soft-pink: #f7c6d9;
+        --soft-purple: #c5b3ff;
+        --cta: #ff708d;
+        --card-shadow: 0 24px 48px rgba(197, 179, 255, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(1.5rem, 5vw, 3rem);
+      }
+
+      main {
+        position: relative;
+        width: min(960px, 100%);
+        padding: clamp(2.5rem, 6vw, 4rem);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: var(--card-shadow);
+        overflow: hidden;
+      }
+
+      main::before,
+      main::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(0);
+        opacity: 0.45;
+        z-index: 0;
+      }
+
+      main::before {
+        width: clamp(160px, 28vw, 240px);
+        height: clamp(160px, 28vw, 240px);
+        background: var(--soft-pink);
+        top: -80px;
+        right: -80px;
+      }
+
+      main::after {
+        width: clamp(200px, 32vw, 280px);
+        height: clamp(200px, 32vw, 280px);
+        background: var(--soft-purple);
+        bottom: -120px;
+        left: -90px;
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: clamp(1.5rem, 4vw, 2.5rem);
+        grid-template-columns: repeat(12, 1fr);
+      }
+
+      header {
+        grid-column: span 7;
+      }
+
+      h1 {
+        font-size: clamp(2.1rem, 4vw, 2.75rem);
+        font-weight: 700;
+        margin: 0 0 1rem;
+        letter-spacing: -0.01em;
+      }
+
+      .tagline {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+
+      p {
+        margin: 0;
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        line-height: 1.6;
+        color: var(--text-secondary);
+      }
+
+      .cta {
+        grid-column: span 5;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 1.25rem;
+      }
+
+      .cta a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        width: fit-content;
+        background: var(--cta);
+        color: #ffffff;
+        text-decoration: none;
+        padding: 0.95rem 1.75rem;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        box-shadow: 0 16px 32px rgba(255, 112, 141, 0.28);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .cta a:hover,
+      .cta a:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 40px rgba(255, 112, 141, 0.36);
+      }
+
+      .cta svg {
+        width: 1.05em;
+        height: 1.05em;
+        fill: currentColor;
+      }
+
+      .mini-note {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        max-width: 320px;
+      }
+
+      @media (max-width: 1200px) {
+        header {
+          grid-column: span 12;
+        }
+
+        .cta {
+          grid-column: span 12;
+        }
+      }
+
+      @media (max-width: 767px) {
+        body {
+          align-items: flex-start;
+        }
+
+        main {
+          padding: 2rem;
+          border-radius: 12px;
+        }
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        .cta a {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main role="main">
+      <div class="content">
+        <header>
+          <span class="tagline" aria-label="Encouraging note">Your space is ready</span>
+          <h1>Idea Sandbox</h1>
+          <p>
+            Where I turn an idea into a working MVP—often in just hours. Explore the rapid
+            experiments, micro-products, and small bets that keep momentum high.
+          </p>
+        </header>
+        <section class="cta" aria-label="Explore the idea sandbox">
+          <a href="https://github.com/me-pub" target="_blank" rel="noopener">
+            Explore the builds
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 12h12.586l-4.293 4.293a1 1 0 1 0 1.414 1.414l6.007-6.007a1 1 0 0 0 0-1.414l-6.007-6.007a1 1 0 1 0-1.414 1.414L17.586 10H5a1 1 0 0 0 0 2Z"
+              />
+            </svg>
+          </a>
+          <p class="mini-note">Build fast, learn faster—every repo is a snapshot of a fresh idea turned tangible.</p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
